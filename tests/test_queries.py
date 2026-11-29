@@ -1,6 +1,7 @@
 """Unit tests for database/queries.py, pinned to the behaviour at tag nd2-pradzia.
 
-M1 = the 13 functions that open get_db_connection(). The `db` fixture (conftest.py)
+M1 = the 13 functions that open get_db_connection(); M2 = exact INSERT/UPDATE SQL,
+photosrc NULL vs omitted, type/id passing. The `db` fixture (conftest.py)
 fakes the connection/cursor and queries.cache; no MySQL is needed.
 All calls are positional, exactly as main.py makes them.
 """
@@ -269,3 +270,94 @@ def test_m1_get_list_of_article_ids_empty_returns_tuple(db):
   db.cursor.fetchall.return_value = []
 
   assert queries.get_list_of_article_ids() == (None, None)
+
+
+# ---------------------------------------------------------------- M2: exact INSERT/UPDATE SQL, photosrc, type/id
+
+POST_SQL = "INSERT INTO article (name, type, date, html, description, photosrc) VALUES (%s, %s, %s, %s, %s, %s)"
+POST_NOIMAGE_SQL = "INSERT INTO article (name, type, date, html, description) VALUES (%s, %s, %s, %s, %s)"
+UPDATE_SQL = "UPDATE article SET name=%s, type=%s, html=%s, description=%s, photosrc=%s WHERE id=%s;"
+UPDATE_NOIMAGE_SQL = "UPDATE article SET name=%s, type=%s, html=%s, description=%s WHERE id=%s;"
+
+
+def test_m2_post_article_sql_and_param_order(db):
+  """post_article(header, type, date, content, description, photosrc) -> 6 params in that order."""
+  queries.post_article("H", "info", NOW, "<p>C</p>", "D", "p.png")
+
+  assert executed(db) == (POST_SQL, ("H", "info", NOW, "<p>C</p>", "D", "p.png"))
+
+
+def test_m2_post_article_photosrc_none_inserts_null(db):
+  """post_article(..., photosrc=None): the column is still listed and None is sent -> explicit NULL."""
+  queries.post_article("H", "info", NOW, "<p>C</p>", "D", None)
+
+  assert executed(db) == (POST_SQL, ("H", "info", NOW, "<p>C</p>", "D", None))
+
+
+def test_m2_post_article_noimage_omits_photosrc_column(db):
+  """post_article_noimage: photosrc is NOT in the INSERT at all (DB default applies), 5 params."""
+  queries.post_article_noimage("H", "info", NOW, "<p>C</p>", "D")
+
+  assert executed(db) == (POST_NOIMAGE_SQL, ("H", "info", NOW, "<p>C</p>", "D"))
+
+
+@pytest.mark.parametrize("name", ["post_article", "post_article_noimage"])
+def test_m2_post_returns_inserted_int_200(db, name):
+  """Return value: ('Inserted', 200) with an INT 200 (update_*/delete_article return the STRING '200')."""
+  result = call(name)
+
+  assert result == ("Inserted", 200)
+  assert type(result[1]) is int
+
+
+def test_m2_update_article_sql_photosrc_before_id(db):
+  """update_article(header, type, content, description, id, photosrc): id is 5th arg but LAST SQL param."""
+  queries.update_article("H", "info", "<p>C</p>", "D", 5, "p.png")
+
+  assert executed(db) == (UPDATE_SQL, ("H", "info", "<p>C</p>", "D", "p.png", 5))
+
+
+def test_m2_update_article_photosrc_none_clears_photo(db):
+  """update_article(..., photosrc=None) WRITES photosrc=NULL -> the stored photo is cleared."""
+  queries.update_article("H", "info", "<p>C</p>", "D", 5, None)
+
+  assert executed(db) == (UPDATE_SQL, ("H", "info", "<p>C</p>", "D", None, 5))
+
+
+def test_m2_update_article_noimage_keeps_photo(db):
+  """update_article_noimage never mentions photosrc -> the stored photo is kept
+  (NOT equivalent to update_article(photosrc=None))."""
+  queries.update_article_noimage("H", "info", "<p>C</p>", "D", 5)
+
+  sql, params = executed(db)
+  assert (sql, params) == (UPDATE_NOIMAGE_SQL, ("H", "info", "<p>C</p>", "D", 5))
+  assert "photosrc" not in sql
+
+
+@pytest.mark.parametrize("name, args, params", [
+  ("post_article", ("H", "lawyer", NOW, "C", "D", None), ("H", "lawyer", NOW, "C", "D", None)),
+  ("post_article_noimage", ("H", "lawyer", NOW, "C", "D"), ("H", "lawyer", NOW, "C", "D")),
+  ("update_article", ("H", "lawyer", "C", "D", "5", None), ("H", "lawyer", "C", "D", None, "5")),
+  ("update_article_noimage", ("H", "lawyer", "C", "D", "5"), ("H", "lawyer", "C", "D", "5")),
+  ("get_article_info", ("5",), ("5",)),
+  ("get_article_info_full", ("5",), ("5",)),
+  ("get_photosrc", ("5",), ("5",)),
+  ("delete_article", (5,), ("5",)),
+])
+def test_m2_type_and_id_passed_positionally_as_given(db, name, args, params):
+  """type/id parameters: taken positionally and sent unchanged (a str id from the URL stays str);
+  only delete_article casts id with str()."""
+  db.cursor.fetchone.return_value = None
+
+  getattr(queries, name)(*args)
+
+  assert executed(db)[1] == params
+
+
+def test_m2_get_article_info_full_keeps_id_and_type_as_given(db):
+  """get_article_info_full(id): Article.id is the argument itself (str '5' from the route), type comes from the row."""
+  db.cursor.fetchone.return_value = ("H", DATE, "C", "D", "lawyer", None)
+
+  article = queries.get_article_info_full("5")
+
+  assert (article.id, article.type, article.photosrc) == ("5", "lawyer", None)
