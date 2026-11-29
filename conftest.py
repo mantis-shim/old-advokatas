@@ -5,7 +5,7 @@ I/O boundary (database.queries.*, os.path.exists, os.remove, builtins.open)
 for a mock.
 """
 from types import SimpleNamespace
-from unittest.mock import DEFAULT, mock_open, patch
+from unittest.mock import DEFAULT, MagicMock, mock_open, patch
 
 import pytest
 
@@ -34,3 +34,20 @@ def fs():
        patch("os.remove") as remove, \
        patch("builtins.open", mock_open()) as opened:
     yield SimpleNamespace(exists=exists, remove=remove, open=opened)
+
+
+@pytest.fixture
+def db():
+  """Fake MySQL for database.queries: get_db_connection() -> conn, conn.cursor() -> cursor,
+  both usable as `with` context managers. queries.cache (used for cache.clear()) is a mock;
+  the real Flask cache behind the @cached/@memoize decorators is emptied so every test hits the 'DB'."""
+  cursor = MagicMock(name="cursor")
+  cursor.__enter__.return_value = cursor
+  conn = MagicMock(name="conn")
+  conn.__enter__.return_value = conn
+  conn.cursor.return_value = cursor
+  with main.app.app_context(), \
+       patch("database.queries.get_db_connection", return_value=conn) as connect, \
+       patch("database.queries.cache") as cache:
+    main.cache.clear()
+    yield SimpleNamespace(connect=connect, conn=conn, cursor=cursor, cache=cache)
