@@ -221,72 +221,81 @@ def _remove_article_image(article_id):
       os.remove(photosrc)
 
 
+DEFAULT_IMAGE = "default"
+IMAGE_DIR = "static/images/articleImages"
+
+
+def _unique_image_path(name):
+  base_name, ext = os.path.splitext(name)
+  final_name = name
+  count = 1
+  ### if file exists rewrite as file(count).ext
+  while os.path.exists(os.path.join(IMAGE_DIR, final_name)):
+    final_name = f"{base_name}({count}){ext}"
+    count += 1
+  return os.path.join(IMAGE_DIR, final_name)
+
+
+def _parse_article(data):
+  """Returns ((header, type, content, description), id, image_bytes, image_path)."""
+  fields = (data.get("articleHeader"), data.get("articleType"),
+            data.get("articleContent"), data.get("articleDescription"))
+  image_bytes = image_path = None
+  if data['articleImageData']:
+    image_bytes = base64.b64decode(data['articleImageData'])
+    image_path = _unique_image_path(data['articleImageName'])
+  return fields, data.get("articleID"), image_bytes, image_path
+
+
+def _save_image(path, image_bytes):
+  with open(path, "wb") as f:
+    f.write(image_bytes)
+
+
+def _update_article(data, fields, article_id, image_bytes, image_path):
+  ### For reseting img to default
+  if data['articleImageData'] is None and data['articleImageName'] == DEFAULT_IMAGE:
+    app.logger.debug("Executing reset img to default")
+    _remove_article_image(article_id)
+    queries.update_article(*fields, article_id, None)
+  elif image_path is not None: ### With uploaded image
+    app.logger.debug("Executing setting image")
+    _save_image(image_path, image_bytes)
+    queries.update_article(*fields, article_id, image_path)
+  else: ### Without uploaded image
+    app.logger.debug("Executing imageless put")
+    queries.update_article_noimage(*fields, article_id)
+  app.logger.debug("ARTICLE UPDATED")
+
+
+def _create_article(fields, image_bytes, image_path):
+  header, article_type, content, description = fields
+  submit_date = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+  if image_path is not None:
+    _save_image(image_path, image_bytes)
+    queries.post_article(header, article_type, submit_date, content, description, image_path)
+  else:
+    queries.post_article_noimage(header, article_type, submit_date, content, description)
+  app.logger.debug("ARTICLE INSERTED")
+
+
 @app.route("/editor/submitArticle", methods=["POST","PUT"])
 def submitArticle():
-  session.modified = True
   try:
     data = request.get_json()
-    if(data):
-      articleHeader = data.get("articleHeader")
-      articleContent = data.get("articleContent")
-      articleDescription = data.get("articleDescription")
-      articleType = data.get("articleType")
-      submitDate = data.get("submitDate")
-      articleID = data.get("articleID")
-      if(data['articleImageData']):
-        articleImageData = base64.b64decode(data['articleImageData'])
-        image_dir = "static/images/articleImages"
-        base_name, ext = os.path.splitext(data['articleImageName'])
-        final_name = data['articleImageName']
-        count = 1
-        while os.path.exists(os.path.join(image_dir, final_name)): ### if file exists rewrite as file(count).ext
-            final_name = f"{base_name}({count}){ext}"
-            count += 1
-        articleImageSource = os.path.join(image_dir, final_name)
-      else:
-        articleImageData = None
-        articleImageSource = None
-      print("ARTICLE DATA RECEIVED") 
-    else:
-      print("ERROR ARTICLE DATA FETCH INCORRECT") 
+    if not data:
+      app.logger.debug("ERROR ARTICLE DATA FETCH INCORRECT")
       return jsonify({'success': False}), 400
-
-    if(request.method=="PUT"): ### Updating existing
-      if(data['articleImageData']==None and data['articleImageName']=="default"): ### For reseting img to default
-        print("Executing reset img to default")
-        _remove_article_image(articleID)
-        articleImageSource = None
-        queries.update_article(articleHeader,articleType,articleContent,articleDescription, articleID, articleImageSource)
-
-      elif(articleImageSource != None): ### With uploaded image
-        print("Executing setting image")
-        with open(articleImageSource, 'wb') as f:
-          f.write(articleImageData)
-          queries.update_article(articleHeader,articleType,articleContent,articleDescription, articleID, articleImageSource)
-
-      else: ### Without uploaded image
-        print("Executing imageless put")
-        queries.update_article_noimage(articleHeader,articleType,articleContent,articleDescription, articleID)
-      print("ARTICLE UPDATED") 
-      return jsonify({'success': True}), 200
-
+    fields, article_id, image_bytes, image_path = _parse_article(data)
+    app.logger.debug("ARTICLE DATA RECEIVED")
+    if request.method == "PUT": ### Updating existing
+      _update_article(data, fields, article_id, image_bytes, image_path)
     else: ### New article
-      submitDate = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-      if(articleImageSource != None):
-        with open(articleImageSource, 'wb') as f:
-          f.write(articleImageData)
-          queries.post_article(articleHeader,articleType,submitDate,articleContent,articleDescription, articleImageSource)
-      else:
-        queries.post_article_noimage(articleHeader,articleType,submitDate,articleContent,articleDescription)
-      print("ARTICLE INSERTED") 
-      return jsonify({'success': True}), 200
-
-  except:
-    print("ERROR INSERTING INTO DATABASE") 
-    return jsonify({'success': False}), 400
-    print("SUBMISSION OK")
-
+      _create_article(fields, image_bytes, image_path)
     return jsonify({'success': True}), 200
+  except Exception:
+    app.logger.debug("ERROR INSERTING INTO DATABASE")
+    return jsonify({'success': False}), 400
 
 @app.route("/editor/deleteArticle", methods=["DELETE"])
 def deleteArticle():
