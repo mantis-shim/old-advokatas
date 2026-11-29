@@ -214,6 +214,13 @@ def editorArticleID(id):
     return redirect(url_for("home"))
 
 
+def _remove_article_image(article_id):
+  photosrc = queries.get_photosrc(article_id)
+  if photosrc:
+    if os.path.exists(photosrc):
+      os.remove(photosrc)
+
+
 @app.route("/editor/submitArticle", methods=["POST","PUT"])
 def submitArticle():
   session.modified = True
@@ -247,10 +254,7 @@ def submitArticle():
     if(request.method=="PUT"): ### Updating existing
       if(data['articleImageData']==None and data['articleImageName']=="default"): ### For reseting img to default
         print("Executing reset img to default")
-        photosrc=queries.get_photosrc(articleID)
-        if(photosrc):
-          if os.path.exists(photosrc):
-            os.remove(photosrc)
+        _remove_article_image(articleID)
         articleImageSource = None
         queries.update_article(articleHeader,articleType,articleContent,articleDescription, articleID, articleImageSource)
 
@@ -286,16 +290,12 @@ def submitArticle():
 
 @app.route("/editor/deleteArticle", methods=["DELETE"])
 def deleteArticle():
-  session.modified = True
   try:
     data = request.get_json()
     articleID=data.get("articleID")
-    photosrc=queries.get_photosrc(articleID)
-    if(photosrc):
-      if os.path.exists(photosrc):
-          os.remove(photosrc)
+    _remove_article_image(articleID)
     queries.delete_article(articleID)
-  except:
+  except Exception:
     return "ERROR DELETING ARTICLE", 400
   return "OK", 200
 
