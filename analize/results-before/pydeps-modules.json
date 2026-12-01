@@ -1,0 +1,71 @@
+{
+    "config": {
+        "bacon": 1,
+        "imported_by": [
+            "main.py"
+        ],
+        "name": "config",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\config.py"
+    },
+    "database": {
+        "bacon": 1,
+        "imported_by": [
+            "database.queries",
+            "main.py"
+        ],
+        "name": "database",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\database\\__init__.py"
+    },
+    "database.cache_instance": {
+        "bacon": 1,
+        "imported_by": [
+            "database.queries",
+            "main.py"
+        ],
+        "name": "database.cache_instance",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\database\\cache_instance.py"
+    },
+    "database.google_auth": {
+        "bacon": 1,
+        "imported_by": [
+            "main.py"
+        ],
+        "name": "database.google_auth",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\database\\google_auth.py"
+    },
+    "database.models": {
+        "bacon": 1,
+        "imported_by": [
+            "database.queries",
+            "main.py"
+        ],
+        "name": "database.models",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\database\\models.py"
+    },
+    "database.queries": {
+        "bacon": 1,
+        "imported_by": [
+            "main.py"
+        ],
+        "imports": [
+            "database",
+            "database.cache_instance",
+            "database.models"
+        ],
+        "name": "database.queries",
+        "path": "C:\\Users\\Mantas\\Desktop\\doc\\coding\\praktika\\old-design-advokatas\\database\\queries.py"
+    },
+    "main.py": {
+        "bacon": 0,
+        "imports": [
+            "config",
+            "database",
+            "database.cache_instance",
+            "database.google_auth",
+            "database.models",
+            "database.queries"
+        ],
+        "name": "main.py",
+        "path": null
+    }
+}

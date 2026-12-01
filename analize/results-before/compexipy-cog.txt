@@ -1,0 +1,43 @@
+────────────────────────────────── complexipy ──────────────────────────────────
+main.py
+    submitArticle 26 (last: 4, Δ = +22)  ❌  FAILED  
+    googleLogin 9  ✅  PASSED  
+    admin 9  ✅  PASSED  
+    home 8  ✅  PASSED  
+    editor 4  ✅  PASSED  
+    deleteArticle 4  ✅  PASSED  
+    sitemap 3  ✅  PASSED  
+    articleID 3  ✅  PASSED  
+    generate_sitemap 2  ✅  PASSED  
+    editorArticleID 2  ✅  PASSED  
+    set_admin_default 1  ✅  PASSED  
+    services 0  ✅  PASSED  
+    not_found 0  ✅  PASSED  
+    logout 0  ✅  PASSED  
+    internal_server_error 0  ✅  PASSED  
+    getRobots 0  ✅  PASSED  
+    getLawyerArticleCount 0  ✅  PASSED  
+    favicon 0  ✅  PASSED  
+    articles 0  ✅  PASSED  
+
+database\__init__.py
+    get_db_connection 0  ✅  PASSED  
+
+database\google_auth.py
+    verify_google_id_token 2  ✅  PASSED  
+
+database\queries.py
+    get_list_of_article_ids 4  ✅  PASSED  
+    get_photosrc 2  ✅  PASSED  
+    get_article_info_full 2  ✅  PASSED  
+    get_article_info 2  ✅  PASSED  
+    update_article_noimage 1  ✅  PASSED  
+    update_article 1  ✅  PASSED  
+    get_lawyer_articles 1  ✅  PASSED  
+    get_latest_info_articles 1  ✅  PASSED  
+    get_all_info_articles 1  ✅  PASSED  
+    delete_article 1  ✅  PASSED  
+    post_article_noimage 0  ✅  PASSED  
+    post_article 0  ✅  PASSED  
+    check_lawyer_article_count 0  ✅  PASSED  
+───────────────────────────── Analysis completed! ──────────────────────────────

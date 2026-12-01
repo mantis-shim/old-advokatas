@@ -1,0 +1,473 @@
+************* Module main
+main.py:7:0: C0301: Line too long (104/100) (line-too-long)
+main.py:28:32: C0303: Trailing whitespace (trailing-whitespace)
+main.py:64:0: W0311: Bad indentation. Found 3 spaces, expected 2 (bad-indentation)
+main.py:68:0: W0311: Bad indentation. Found 3 spaces, expected 2 (bad-indentation)
+main.py:92:0: C0325: Unnecessary parens after 'not' keyword (superfluous-parens)
+main.py:109:0: C0325: Unnecessary parens after 'elif' keyword (superfluous-parens)
+main.py:110:0: C0301: Line too long (105/100) (line-too-long)
+main.py:125:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:133:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:151:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:154:0: C0301: Line too long (102/100) (line-too-long)
+main.py:170:0: C0303: Trailing whitespace (trailing-whitespace)
+main.py:174:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:179:0: W0311: Bad indentation. Found 8 spaces, expected 6 (bad-indentation)
+main.py:183:0: C0301: Line too long (109/100) (line-too-long)
+main.py:184:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:187:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:202:22: C0303: Trailing whitespace (trailing-whitespace)
+main.py:209:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:222:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:229:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:235:0: C0301: Line too long (112/100) (line-too-long)
+main.py:236:0: W0311: Bad indentation. Found 12 spaces, expected 10 (bad-indentation)
+main.py:237:0: W0311: Bad indentation. Found 12 spaces, expected 10 (bad-indentation)
+main.py:242:36: C0303: Trailing whitespace (trailing-whitespace)
+main.py:244:49: C0303: Trailing whitespace (trailing-whitespace)
+main.py:247:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:248:0: C0301: Line too long (113/100) (line-too-long)
+main.py:251:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:255:0: C0301: Line too long (122/100) (line-too-long)
+main.py:257:0: C0325: Unnecessary parens after 'elif' keyword (superfluous-parens)
+main.py:261:0: C0301: Line too long (124/100) (line-too-long)
+main.py:265:0: C0301: Line too long (110/100) (line-too-long)
+main.py:266:30: C0303: Trailing whitespace (trailing-whitespace)
+main.py:271:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:274:0: C0301: Line too long (122/100) (line-too-long)
+main.py:276:0: C0301: Line too long (108/100) (line-too-long)
+main.py:277:31: C0303: Trailing whitespace (trailing-whitespace)
+main.py:281:42: C0303: Trailing whitespace (trailing-whitespace)
+main.py:294:0: C0325: Unnecessary parens after 'if' keyword (superfluous-parens)
+main.py:296:0: W0311: Bad indentation. Found 10 spaces, expected 8 (bad-indentation)
+main.py:327:0: W0311: Bad indentation. Found 6 spaces, expected 4 (bad-indentation)
+main.py:340:0: C0301: Line too long (103/100) (line-too-long)
+main.py:342:0: W0311: Bad indentation. Found 6 spaces, expected 4 (bad-indentation)
+main.py:343:0: W0311: Bad indentation. Found 6 spaces, expected 4 (bad-indentation)
+main.py:344:0: W0311: Bad indentation. Found 8 spaces, expected 6 (bad-indentation)
+main.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+main.py:11:0: C0410: Multiple imports on one line (re, email_validator, bleach) (multiple-imports)
+main.py:25:0: C0413: Import "from database import queries" should be placed at the top of the module (wrong-import-position)
+main.py:26:0: C0413: Import "from database import models" should be placed at the top of the module (wrong-import-position)
+main.py:27:0: C0413: Import "from database import get_db_connection" should be placed at the top of the module (wrong-import-position)
+main.py:28:0: C0413: Import "from database import google_auth" should be placed at the top of the module (wrong-import-position)
+main.py:29:0: C0413: Import "import base64" should be placed at the top of the module (wrong-import-position)
+main.py:30:0: C0413: Import "from pathlib import Path" should be placed at the top of the module (wrong-import-position)
+main.py:31:0: C0413: Import "import os" should be placed at the top of the module (wrong-import-position)
+main.py:41:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:48:0: C0115: Missing class docstring (missing-class-docstring)
+main.py:57:0: C0115: Missing class docstring (missing-class-docstring)
+main.py:63:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:63:14: W0613: Unused argument 'error' (unused-argument)
+main.py:67:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:67:26: W0613: Unused argument 'error' (unused-argument)
+main.py:72:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:76:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:105:11: W0718: Catching too general exception Exception (broad-exception-caught)
+main.py:116:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:117:2: W0621: Redefining name 'articles' from outer scope (line 116) (redefined-outer-name)
+main.py:121:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:121:0: C0103: Function name "articleID" doesn't conform to snake_case naming style (invalid-name)
+main.py:121:14: W0622: Redefining built-in 'id' (redefined-builtin)
+main.py:125:2: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+main.py:125:5: C0121: Comparison 'article == None' should be 'article is None' (singleton-comparison)
+main.py:132:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:133:5: C0121: Comparison 'session['admin'] == True' should be 'session['admin'] is True' if checking for the singleton value True, or 'session['admin']' if testing for truthiness (singleton-comparison)
+main.py:132:0: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
+main.py:141:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:145:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:146:5: C0121: Comparison 'session['admin'] == True' should be 'session['admin'] is True' if checking for the singleton value True, or 'session['admin']' if testing for truthiness (singleton-comparison)
+main.py:156:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+main.py:172:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:172:0: C0103: Function name "googleLogin" doesn't conform to snake_case naming style (invalid-name)
+main.py:197:2: W0702: No exception type(s) specified (bare-except)
+main.py:186:6: C0103: Variable name "adminMails" doesn't conform to snake_case naming style (invalid-name)
+main.py:201:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:208:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:208:0: C0103: Function name "editorArticleID" doesn't conform to snake_case naming style (invalid-name)
+main.py:208:20: W0622: Redefining built-in 'id' (redefined-builtin)
+main.py:209:2: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+main.py:209:5: C0121: Comparison 'session['admin'] == True' should be 'session['admin'] is True' if checking for the singleton value True, or 'session['admin']' if testing for truthiness (singleton-comparison)
+main.py:211:4: C0103: Variable name "lawyerArticleCount" doesn't conform to snake_case naming style (invalid-name)
+main.py:211:4: W0612: Unused variable 'lawyerArticleCount' (unused-variable)
+main.py:218:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:218:0: C0103: Function name "submitArticle" doesn't conform to snake_case naming style (invalid-name)
+main.py:218:0: R0914: Too many local variables (16/15) (too-many-locals)
+main.py:228:6: W0621: Redefining name 'articleID' from outer scope (line 121) (redefined-outer-name)
+main.py:280:2: W0702: No exception type(s) specified (bare-except)
+main.py:223:6: C0103: Variable name "articleHeader" doesn't conform to snake_case naming style (invalid-name)
+main.py:224:6: C0103: Variable name "articleContent" doesn't conform to snake_case naming style (invalid-name)
+main.py:225:6: C0103: Variable name "articleDescription" doesn't conform to snake_case naming style (invalid-name)
+main.py:226:6: C0103: Variable name "articleType" doesn't conform to snake_case naming style (invalid-name)
+main.py:227:6: C0103: Variable name "submitDate" doesn't conform to snake_case naming style (invalid-name)
+main.py:228:6: C0103: Variable name "articleID" doesn't conform to snake_case naming style (invalid-name)
+main.py:230:8: C0103: Variable name "articleImageData" doesn't conform to snake_case naming style (invalid-name)
+main.py:238:8: C0103: Variable name "articleImageSource" doesn't conform to snake_case naming style (invalid-name)
+main.py:240:8: C0103: Variable name "articleImageData" doesn't conform to snake_case naming style (invalid-name)
+main.py:241:8: C0103: Variable name "articleImageSource" doesn't conform to snake_case naming style (invalid-name)
+main.py:247:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+main.py:248:9: C0121: Comparison 'data['articleImageData'] == None' should be 'data['articleImageData'] is None' (singleton-comparison)
+main.py:254:8: C0103: Variable name "articleImageSource" doesn't conform to snake_case naming style (invalid-name)
+main.py:257:11: C0121: Comparison 'articleImageSource != None' should be 'articleImageSource is not None' (singleton-comparison)
+main.py:270:6: C0103: Variable name "submitDate" doesn't conform to snake_case naming style (invalid-name)
+main.py:271:9: C0121: Comparison 'articleImageSource != None' should be 'articleImageSource is not None' (singleton-comparison)
+main.py:283:4: W0101: Unreachable code (unreachable)
+main.py:218:0: R0912: Too many branches (15/12) (too-many-branches)
+main.py:218:0: R0915: Too many statements (56/50) (too-many-statements)
+main.py:288:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:288:0: C0103: Function name "deleteArticle" doesn't conform to snake_case naming style (invalid-name)
+main.py:292:4: W0621: Redefining name 'articleID' from outer scope (line 121) (redefined-outer-name)
+main.py:298:2: W0702: No exception type(s) specified (bare-except)
+main.py:292:4: C0103: Variable name "articleID" doesn't conform to snake_case naming style (invalid-name)
+main.py:303:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:303:0: C0103: Function name "getRobots" doesn't conform to snake_case naming style (invalid-name)
+main.py:307:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:317:2: C0103: Variable name "articleIDs" doesn't conform to snake_case naming style (invalid-name)
+main.py:318:2: C0103: Variable name "articleIDs" doesn't conform to snake_case naming style (invalid-name)
+main.py:308:2: W0612: Unused variable 'today' (unused-variable)
+main.py:339:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:351:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:351:0: C0103: Function name "getLawyerArticleCount" doesn't conform to snake_case naming style (invalid-name)
+main.py:10:0: C0411: standard import "datetime.timedelta" should be placed before third party imports "flask.Flask", "flask_mail.Mail" and first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:11:0: C0411: standard import "re" should be placed before third party imports "flask.Flask", "flask_mail.Mail" and first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:11:0: C0411: third party import "email_validator" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:11:0: C0411: third party import "bleach" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:12:0: C0411: third party import "flask_caching.Cache" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:13:0: C0411: third party import "flask_wtf.FlaskForm" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:14:0: C0411: third party import "wtforms.StringField" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:15:0: C0411: third party import "wtforms.validators.DataRequired" should be placed before first party import "config.ProductionConfig"  (wrong-import-order)
+main.py:17:0: C0411: third party import "werkzeug.security.check_password_hash" should be placed before first party imports "config.ProductionConfig", "database.db_blueprint"  (wrong-import-order)
+main.py:29:0: C0411: standard import "base64" should be placed before third party imports "flask.Flask", "flask_mail.Mail", "email_validator" (...) "wtforms.StringField", "wtforms.validators.DataRequired", "werkzeug.security.check_password_hash" and first party imports "config.ProductionConfig", "database.db_blueprint", "database.queries", "database.models", "database.get_db_connection", "database.google_auth"  (wrong-import-order)
+main.py:30:0: C0411: standard import "pathlib.Path" should be placed before third party imports "flask.Flask", "flask_mail.Mail", "email_validator" (...) "wtforms.StringField", "wtforms.validators.DataRequired", "werkzeug.security.check_password_hash" and first party imports "config.ProductionConfig", "database.db_blueprint", "database.queries", "database.models", "database.get_db_connection", "database.google_auth"  (wrong-import-order)
+main.py:31:0: C0411: standard import "os" should be placed before third party imports "flask.Flask", "flask_mail.Mail", "email_validator" (...) "wtforms.StringField", "wtforms.validators.DataRequired", "werkzeug.security.check_password_hash" and first party imports "config.ProductionConfig", "database.db_blueprint", "database.queries", "database.models", "database.get_db_connection", "database.google_auth"  (wrong-import-order)
+main.py:25:0: C0412: Imports from package database are not grouped (ungrouped-imports)
+main.py:11:0: W0611: Unused import email_validator (unused-import)
+main.py:17:0: W0611: Unused generate_password_hash imported from werkzeug.security (unused-import)
+main.py:27:0: W0611: Unused get_db_connection imported from database (unused-import)
+main.py:30:0: W0611: Unused Path imported from pathlib (unused-import)
+************* Module database
+database\__init__.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+database\__init__.py:7:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module database.cache_instance
+database\cache_instance.py:1:0: C0304: Final newline missing (missing-final-newline)
+database\cache_instance.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+database\cache_instance.py:1:0: C0103: Constant name "cache" doesn't conform to UPPER_CASE naming style (invalid-name)
+************* Module database.google_auth
+database\google_auth.py:1:34: C0303: Trailing whitespace (trailing-whitespace)
+database\google_auth.py:9:24: C0303: Trailing whitespace (trailing-whitespace)
+database\google_auth.py:10:27: C0303: Trailing whitespace (trailing-whitespace)
+database\google_auth.py:11:17: C0303: Trailing whitespace (trailing-whitespace)
+database\google_auth.py:17:0: C0303: Trailing whitespace (trailing-whitespace)
+database\google_auth.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+database\google_auth.py:6:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\google_auth.py:31:9: W0718: Catching too general exception Exception (broad-exception-caught)
+database\google_auth.py:1:0: W0611: Unused request imported from flask (unused-import)
+database\google_auth.py:1:0: W0611: Unused jsonify imported from flask (unused-import)
+************* Module database.models
+database\models.py:6:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:7:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:8:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:9:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:10:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:11:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:12:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+database\models.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+database\models.py:5:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module database.queries
+database\queries.py:19:0: C0301: Line too long (175/100) (line-too-long)
+database\queries.py:29:0: C0301: Line too long (151/100) (line-too-long)
+database\queries.py:41:0: C0301: Line too long (125/100) (line-too-long)
+database\queries.py:44:19: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:45:23: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:46:42: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:50:0: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:54:0: C0301: Line too long (116/100) (line-too-long)
+database\queries.py:58:0: C0301: Line too long (104/100) (line-too-long)
+database\queries.py:74:0: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:79:0: C0301: Line too long (109/100) (line-too-long)
+database\queries.py:85:0: C0301: Line too long (107/100) (line-too-long)
+database\queries.py:88:0: C0301: Line too long (148/100) (line-too-long)
+database\queries.py:95:0: C0301: Line too long (162/100) (line-too-long)
+database\queries.py:102:44: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:103:41: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:109:0: C0301: Line too long (139/100) (line-too-long)
+database\queries.py:116:44: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:117:41: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:132:44: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:133:41: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:136:0: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:138:0: W0311: Bad indentation. Found 3 spaces, expected 2 (bad-indentation)
+database\queries.py:143:0: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:150:0: W0311: Bad indentation. Found 3 spaces, expected 2 (bad-indentation)
+database\queries.py:155:0: C0303: Trailing whitespace (trailing-whitespace)
+database\queries.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+database\queries.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:17:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:17:0: R0913: Too many arguments (6/5) (too-many-arguments)
+database\queries.py:17:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+database\queries.py:17:25: W0622: Redefining built-in 'type' (redefined-builtin)
+database\queries.py:27:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:27:33: W0622: Redefining built-in 'type' (redefined-builtin)
+database\queries.py:39:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:52:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:63:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:73:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:73:21: W0622: Redefining built-in 'id' (redefined-builtin)
+database\queries.py:78:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+database\queries.py:83:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:83:26: W0622: Redefining built-in 'id' (redefined-builtin)
+database\queries.py:87:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+database\queries.py:92:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:92:0: R0913: Too many arguments (6/5) (too-many-arguments)
+database\queries.py:92:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+database\queries.py:92:27: W0622: Redefining built-in 'type' (redefined-builtin)
+database\queries.py:92:55: W0622: Redefining built-in 'id' (redefined-builtin)
+database\queries.py:101:4: W0702: No exception type(s) specified (bare-except)
+database\queries.py:106:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:106:35: W0622: Redefining built-in 'type' (redefined-builtin)
+database\queries.py:106:63: W0622: Redefining built-in 'id' (redefined-builtin)
+database\queries.py:115:4: W0702: No exception type(s) specified (bare-except)
+database\queries.py:122:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:122:19: C0103: Argument name "articleID" doesn't conform to snake_case naming style (invalid-name)
+database\queries.py:131:4: W0702: No exception type(s) specified (bare-except)
+database\queries.py:137:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:137:17: W0622: Redefining built-in 'id' (redefined-builtin)
+database\queries.py:144:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+database\queries.py:149:0: C0116: Missing function or method docstring (missing-function-docstring)
+database\queries.py:156:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
+database\queries.py:5:0: C0411: first party import "database.cache_instance.cache" should be placed before local imports ".get_db_connection", "models.Article" (wrong-import-order)
+database\queries.py:1:0: W0611: Unused Cache imported from flask_caching (unused-import)
+database\queries.py:2:0: W0611: Unused current_app imported from flask (unused-import)
+database\queries.py:2:0: W0611: Unused flash imported from flask (unused-import)
+database\queries.py:2:0: W0611: Unused redirect imported from flask (unused-import)
+database\queries.py:2:0: W0611: Unused url_for imported from flask (unused-import)
+************* Module config
+config.py:8:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:9:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:11:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:12:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:13:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:14:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:16:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:17:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:18:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:19:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:20:0: C0301: Line too long (121/100) (line-too-long)
+config.py:20:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:21:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:22:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:23:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:24:0: C0301: Line too long (103/100) (line-too-long)
+config.py:24:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:26:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:27:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:30:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:33:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
+config.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+config.py:6:0: C0115: Missing class docstring (missing-class-docstring)
+config.py:6:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+config.py:29:0: C0115: Missing class docstring (missing-class-docstring)
+config.py:29:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+config.py:32:0: C0115: Missing class docstring (missing-class-docstring)
+config.py:32:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+config.py:1:0: W0611: Unused import json (unused-import)
+
+
+Report
+======
+428 statements analysed.
+
+Statistics by type
+------------------
+
++---------+-------+-----------+-----------+------------+---------+
+|type     |number |old number |difference |%documented |%badname |
++=========+=======+===========+===========+============+=========+
+|module   |7      |7          |=          |0.00        |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|class    |6      |6          |=          |0.00        |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|method   |0      |NC         |NC         |0           |0        |
++---------+-------+-----------+-----------+------------+---------+
+|function |34     |42         |-8.00      |0.00        |20.59    |
++---------+-------+-----------+-----------+------------+---------+
+
+
+
+External dependencies
+---------------------
+::
+
+    bleach (main)
+    config (main)
+    database (main)
+      \-cache_instance (main)
+      \-google_auth (main)
+      \-models (main)
+      \-queries (main)
+    dotenv (config)
+    email_validator (main)
+    flask (database,database.google_auth,database.queries,main)
+    flask_caching (database.queries,main)
+    flask_mail (main)
+    flask_wtf (main)
+    google 
+      \-auth 
+      | \-transport 
+      |   \-requests (database.google_auth)
+      \-oauth2 
+        \-id_token (database.google_auth)
+    mysql 
+      \-connector (database)
+    werkzeug 
+      \-security (main)
+    wtforms (main)
+      \-validators (main)
+
+
+
+623 lines have been analyzed
+
+Raw metrics
+-----------
+
++----------+-------+------+---------+-----------+
+|type      |number |%     |previous |difference |
++==========+=======+======+=========+===========+
+|code      |509    |81.70 |NC       |NC         |
++----------+-------+------+---------+-----------+
+|docstring |6      |0.96  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|comment   |15     |2.41  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|empty     |93     |14.93 |NC       |NC         |
++----------+-------+------+---------+-----------+
+
+
+
+Duplication
+-----------
+
++-------------------------+------+---------+-----------+
+|                         |now   |previous |difference |
++=========================+======+=========+===========+
+|nb duplicated lines      |0     |0        |=          |
++-------------------------+------+---------+-----------+
+|percent duplicated lines |0.000 |0.000    |=          |
++-------------------------+------+---------+-----------+
+
+
+
+Messages by category
+--------------------
+
++-----------+-------+---------+-----------+
+|type       |number |previous |difference |
++===========+=======+=========+===========+
+|convention |170    |0        |+170.00    |
++-----------+-------+---------+-----------+
+|refactor   |19     |11       |+8.00      |
++-----------+-------+---------+-----------+
+|warning    |77     |61       |+16.00     |
++-----------+-------+---------+-----------+
+|error      |0      |0        |=          |
++-----------+-------+---------+-----------+
+
+
+
+% errors / warnings by module
+-----------------------------
+
++------------------------+------+--------+---------+-----------+
+|module                  |error |warning |refactor |convention |
++========================+======+========+=========+===========+
+|main                    |0.00  |36.36   |42.11    |64.71      |
++------------------------+------+--------+---------+-----------+
+|config                  |0.00  |25.97   |15.79    |3.53       |
++------------------------+------+--------+---------+-----------+
+|database.queries        |0.00  |24.68   |42.11    |23.53      |
++------------------------+------+--------+---------+-----------+
+|database.models         |0.00  |9.09    |0.00     |1.18       |
++------------------------+------+--------+---------+-----------+
+|database.google_auth    |0.00  |3.90    |0.00     |4.12       |
++------------------------+------+--------+---------+-----------+
+|database.cache_instance |0.00  |0.00    |0.00     |1.76       |
++------------------------+------+--------+---------+-----------+
+|database                |0.00  |0.00    |0.00     |1.18       |
++------------------------+------+--------+---------+-----------+
+
+
+
+Messages
+--------
+
++-------------------------------+------------+
+|message id                     |occurrences |
++===============================+============+
+|bad-indentation                |38          |
++-------------------------------+------------+
+|missing-function-docstring     |34          |
++-------------------------------+------------+
+|trailing-whitespace            |27          |
++-------------------------------+------------+
+|invalid-name                   |26          |
++-------------------------------+------------+
+|line-too-long                  |24          |
++-------------------------------+------------+
+|superfluous-parens             |16          |
++-------------------------------+------------+
+|wrong-import-order             |13          |
++-------------------------------+------------+
+|unused-import                  |12          |
++-------------------------------+------------+
+|redefined-builtin              |11          |
++-------------------------------+------------+
+|no-else-return                 |8           |
++-------------------------------+------------+
+|wrong-import-position          |7           |
++-------------------------------+------------+
+|singleton-comparison           |7           |
++-------------------------------+------------+
+|missing-module-docstring       |7           |
++-------------------------------+------------+
+|missing-class-docstring        |6           |
++-------------------------------+------------+
+|bare-except                    |6           |
++-------------------------------+------------+
+|too-few-public-methods         |3           |
++-------------------------------+------------+
+|redefined-outer-name           |3           |
++-------------------------------+------------+
+|unused-variable                |2           |
++-------------------------------+------------+
+|unused-argument                |2           |
++-------------------------------+------------+
+|too-many-positional-arguments  |2           |
++-------------------------------+------------+
+|too-many-arguments             |2           |
++-------------------------------+------------+
+|broad-exception-caught         |2           |
++-------------------------------+------------+
+|unreachable                    |1           |
++-------------------------------+------------+
+|ungrouped-imports              |1           |
++-------------------------------+------------+
+|too-many-statements            |1           |
++-------------------------------+------------+
+|too-many-locals                |1           |
++-------------------------------+------------+
+|too-many-branches              |1           |
++-------------------------------+------------+
+|multiple-imports               |1           |
++-------------------------------+------------+
+|missing-final-newline          |1           |
++-------------------------------+------------+
+|inconsistent-return-statements |1           |
++-------------------------------+------------+
+
+
+
+
+------------------------------------------------------------------
+Your code has been rated at 3.79/10 (previous run: 8.13/10, -4.35)
+
