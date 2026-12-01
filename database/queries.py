@@ -62,43 +62,43 @@ def get_lawyer_articles():
 
 
 @cache.memoize(timeout=600)
-def get_article_info(id):
-  data = _fetchone("SELECT name, date, html, description FROM article WHERE id=%s", (id,))
+def get_article_info(article_id):
+  data = _fetchone("SELECT name, date, html, description FROM article WHERE id=%s", (article_id,))
   if data:
     return Article(header=data[0], date=data[1].strftime("%Y-%m-%d"), content=data[2], description=data[3])
   return print("ERROR")
 
 
-def get_article_info_full(id):
-  data = _fetchone("SELECT name, date, html, description, type, photosrc FROM article WHERE id=%s;", (id,))
+def get_article_info_full(article_id):
+  data = _fetchone("SELECT name, date, html, description, type, photosrc FROM article WHERE id=%s;", (article_id,))
   if data:
-    return Article(header=data[0], date=data[1].strftime("%Y-%m-%d"), content=data[2], description=data[3], type=data[4], id=id, photosrc=data[5])
+    return Article(header=data[0], date=data[1].strftime("%Y-%m-%d"), content=data[2], description=data[3], type=data[4], id=article_id, photosrc=data[5])
   return print("ERROR RETRIEVING FULL ARTICLE INFO")
 
 
-def update_article(header, type, content, description, id, photosrc):
-  if not _execute_write("UPDATE article SET name=%s, type=%s, html=%s, description=%s, photosrc=%s WHERE id=%s;", (header, type, content, description, photosrc, id), "ERROR UPDATING ARTICLE"):
+def update_article(header, article_type, content, description, article_id, photosrc):
+  if not _execute_write("UPDATE article SET name=%s, type=%s, html=%s, description=%s, photosrc=%s WHERE id=%s;", (header, article_type, content, description, photosrc, article_id), "ERROR UPDATING ARTICLE"):
     return None
   print("ARTICLE SUCCESSFULLY UPDATED")
   return "Updated", "200"
 
 
-def update_article_noimage(header, type, content, description, id):
-  if not _execute_write("UPDATE article SET name=%s, type=%s, html=%s, description=%s WHERE id=%s;", (header, type, content, description, id), "ERROR UPDATING ARTICLE"):
+def update_article_noimage(header, article_type, content, description, article_id):
+  if not _execute_write("UPDATE article SET name=%s, type=%s, html=%s, description=%s WHERE id=%s;", (header, article_type, content, description, article_id), "ERROR UPDATING ARTICLE"):
     return None
   print("ARTICLE SUCCESSFULLY UPDATED")
   return "Updated", "200"
 
 
-def delete_article(articleID):
-  if not _execute_write("DELETE FROM article WHERE id=%s;", (str(articleID),), "ERROR DELETING ARTICLE"):
+def delete_article(article_id):
+  if not _execute_write("DELETE FROM article WHERE id=%s;", (str(article_id),), "ERROR DELETING ARTICLE"):
     return None
   print("ARTICLE SUCCESSFULLY DELETED")
   return "DELETED", "200"
 
 
-def get_photosrc(id):
-  data = _fetchone("SELECT photosrc FROM article WHERE id=%s;", (id,))
+def get_photosrc(article_id):
+  data = _fetchone("SELECT photosrc FROM article WHERE id=%s;", (article_id,))
   if data:
     return data[0]
   return None, print("ERROR RETRIEVING FULL ARTICLE INFO")

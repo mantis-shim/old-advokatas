@@ -1,0 +1,53 @@
+────────────────────────────────── complexipy ──────────────────────────────────
+main.py
+    googleLogin 9  ✅  PASSED  
+    admin 9  ✅  PASSED  
+    home 8  ✅  PASSED  
+    submitArticle 4  ✅  PASSED  
+    editor 4  ✅  PASSED  
+    _update_article 4  ✅  PASSED  
+    sitemap 3  ✅  PASSED  
+    articleID 3  ✅  PASSED  
+    _remove_article_image 3  ✅  PASSED  
+    generate_sitemap 2  ✅  PASSED  
+    editorArticleID 2  ✅  PASSED  
+    set_admin_default 1  ✅  PASSED  
+    deleteArticle 1  ✅  PASSED  
+    _unique_image_path 1  ✅  PASSED  
+    _parse_article 1  ✅  PASSED  
+    _create_article 1  ✅  PASSED  
+    services 0  ✅  PASSED  
+    not_found 0  ✅  PASSED  
+    logout 0  ✅  PASSED  
+    internal_server_error 0  ✅  PASSED  
+    getRobots 0  ✅  PASSED  
+    getLawyerArticleCount 0  ✅  PASSED  
+    favicon 0  ✅  PASSED  
+    articles 0  ✅  PASSED  
+    _save_image 0  ✅  PASSED  
+
+database\__init__.py
+    get_db_connection 0  ✅  PASSED  
+
+database\google_auth.py
+    verify_google_id_token 2  ✅  PASSED  
+
+database\queries.py
+    get_list_of_article_ids 3  ✅  PASSED  
+    _execute_write 3  ✅  PASSED  
+    update_article_noimage 1  ✅  PASSED  
+    update_article 1  ✅  PASSED  
+    get_photosrc 1  ✅  PASSED  
+    get_lawyer_articles 1  ✅  PASSED  
+    get_latest_info_articles 1  ✅  PASSED  
+    get_article_info_full 1  ✅  PASSED  
+    get_article_info 1  ✅  PASSED  
+    get_all_info_articles 1  ✅  PASSED  
+    delete_article 1  ✅  PASSED  
+    post_article 0  ✅  PASSED  
+    check_lawyer_article_count 0  ✅  PASSED  
+    _fetchone 0  ✅  PASSED  
+    _fetchall 0  ✅  PASSED  
+
+All functions are within the allowed complexity.
+───────────────────────────── Analysis completed! ──────────────────────────────

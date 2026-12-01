@@ -1,0 +1,96 @@
+main.py
+    LOC: 362
+    LLOC: 287
+    SLOC: 288
+    Comments: 24
+    Single comments: 16
+    Multi: 0
+    Blank: 58
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 8%
+        (C + M % L): 7%
+database\cache_instance.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 1
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+database\google_auth.py
+    LOC: 33
+    LLOC: 20
+    SLOC: 28
+    Comments: 1
+    Single comments: 0
+    Multi: 0
+    Blank: 5
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 4%
+        (C + M % L): 3%
+database\models.py
+    LOC: 12
+    LLOC: 18
+    SLOC: 11
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 1
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+database\queries.py
+    LOC: 111
+    LLOC: 80
+    SLOC: 81
+    Comments: 1
+    Single comments: 0
+    Multi: 0
+    Blank: 30
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 1%
+database\__init__.py
+    LOC: 14
+    LLOC: 6
+    SLOC: 11
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 3
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+config.py
+    LOC: 33
+    LLOC: 26
+    SLOC: 26
+    Comments: 2
+    Single comments: 2
+    Multi: 0
+    Blank: 5
+    - Comment Stats
+        (C % L): 6%
+        (C % S): 8%
+        (C + M % L): 6%
+** Total **
+    LOC: 566
+    LLOC: 438
+    SLOC: 446
+    Comments: 28
+    Single comments: 18
+    Multi: 0
+    Blank: 102
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 6%
+        (C + M % L): 5%
