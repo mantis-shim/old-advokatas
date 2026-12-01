@@ -1,6 +1,6 @@
 # Run from repo root: sh ./analize/commands.sh
 # Tools are installed in the venv, so activate it first
-. venv/Scripts/activate
+. .venv/Scripts/activate
 mkdir -p ./analize/results
 
 # Cyclomatic complexity
