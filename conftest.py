@@ -23,7 +23,7 @@ def q():
   """Mocks of every query the editor routes call (main.py looks them up on the module at call time)."""
   with patch.multiple("database.queries", get_photosrc=DEFAULT, delete_article=DEFAULT,
                       update_article=DEFAULT, update_article_noimage=DEFAULT,
-                      post_article=DEFAULT, post_article_noimage=DEFAULT) as mocks:
+                      post_article=DEFAULT) as mocks:
     yield SimpleNamespace(**mocks)
 
 

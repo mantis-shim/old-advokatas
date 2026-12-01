@@ -20,7 +20,7 @@ BOOM = RuntimeError("execute failed")
 CALLS = {
   "check_lawyer_article_count": (),
   "post_article": ("H", "info", NOW, "<p>C</p>", "D", "p.png"),
-  "post_article_noimage": ("H", "info", NOW, "<p>C</p>", "D"),
+  "post_article:no_photosrc": ("H", "info", NOW, "<p>C</p>", "D"),  # post_article with photosrc defaulted
   "get_latest_info_articles": (),
   "get_all_info_articles": (),
   "get_lawyer_articles": (),
@@ -38,7 +38,7 @@ RAISES = [name for name in CALLS if name not in SWALLOWS]
 
 
 def call(name):
-  return getattr(queries, name)(*CALLS[name])
+  return getattr(queries, name.split(":")[0])(*CALLS[name])  # "fn:variant" -> queries.fn
 
 
 def executed(db):
@@ -110,9 +110,9 @@ def test_m1_check_lawyer_article_count_no_row_raises(db):
     queries.check_lawyer_article_count()
 
 
-# ---------------------------------------------------------------- post_article / post_article_noimage (CC 1)
+# ---------------------------------------------------------------- post_article (CC 1)
 
-@pytest.mark.parametrize("name", ["post_article", "post_article_noimage"])
+@pytest.mark.parametrize("name", ["post_article", "post_article:no_photosrc"])
 def test_m1_post_success_commits_and_clears_cache(db, name):
   """Success path: one INSERT, cache.clear() and commit() each called once."""
   call(name)
@@ -275,7 +275,6 @@ def test_m1_get_list_of_article_ids_empty_returns_tuple(db):
 # ---------------------------------------------------------------- M2: exact INSERT/UPDATE SQL, photosrc, type/id
 
 POST_SQL = "INSERT INTO article (name, type, date, html, description, photosrc) VALUES (%s, %s, %s, %s, %s, %s)"
-POST_NOIMAGE_SQL = "INSERT INTO article (name, type, date, html, description) VALUES (%s, %s, %s, %s, %s)"
 UPDATE_SQL = "UPDATE article SET name=%s, type=%s, html=%s, description=%s, photosrc=%s WHERE id=%s;"
 UPDATE_NOIMAGE_SQL = "UPDATE article SET name=%s, type=%s, html=%s, description=%s WHERE id=%s;"
 
@@ -294,14 +293,14 @@ def test_m2_post_article_photosrc_none_inserts_null(db):
   assert executed(db) == (POST_SQL, ("H", "info", NOW, "<p>C</p>", "D", None))
 
 
-def test_m2_post_article_noimage_omits_photosrc_column(db):
-  """post_article_noimage: photosrc is NOT in the INSERT at all (DB default applies), 5 params."""
-  queries.post_article_noimage("H", "info", NOW, "<p>C</p>", "D")
+def test_m2_post_article_photosrc_omitted_defaults_to_none(db):
+  """post_article without photosrc: defaults to None -> same 6-column INSERT, last param None."""
+  queries.post_article("H", "info", NOW, "<p>C</p>", "D")
 
-  assert executed(db) == (POST_NOIMAGE_SQL, ("H", "info", NOW, "<p>C</p>", "D"))
+  assert executed(db) == (POST_SQL, ("H", "info", NOW, "<p>C</p>", "D", None))
 
 
-@pytest.mark.parametrize("name", ["post_article", "post_article_noimage"])
+@pytest.mark.parametrize("name", ["post_article", "post_article:no_photosrc"])
 def test_m2_post_returns_inserted_int_200(db, name):
   """Return value: ('Inserted', 200) with an INT 200 (update_*/delete_article return the STRING '200')."""
   result = call(name)
@@ -336,7 +335,7 @@ def test_m2_update_article_noimage_keeps_photo(db):
 
 @pytest.mark.parametrize("name, args, params", [
   ("post_article", ("H", "lawyer", NOW, "C", "D", None), ("H", "lawyer", NOW, "C", "D", None)),
-  ("post_article_noimage", ("H", "lawyer", NOW, "C", "D"), ("H", "lawyer", NOW, "C", "D")),
+  ("post_article", ("H", "lawyer", NOW, "C", "D"), ("H", "lawyer", NOW, "C", "D", None)),
   ("update_article", ("H", "lawyer", "C", "D", "5", None), ("H", "lawyer", "C", "D", None, "5")),
   ("update_article_noimage", ("H", "lawyer", "C", "D", "5"), ("H", "lawyer", "C", "D", "5")),
   ("get_article_info", ("5",), ("5",)),

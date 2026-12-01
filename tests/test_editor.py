@@ -132,7 +132,7 @@ def without(key):
 
 
 def no_db_writes(q):
-  for m in (q.update_article, q.update_article_noimage, q.post_article, q.post_article_noimage):
+  for m in (q.update_article, q.update_article_noimage, q.post_article):
     m.assert_not_called()
 
 
@@ -153,16 +153,15 @@ def test_v1_p1_no_data_returns_400(client, q, fs, kwargs):
 
 
 def test_v1_p2_post_without_image_inserts_noimage(client, q, fs):
-  """Path 2: POST, imageData falsy -> post_article_noimage(header, type, server now, content, desc) -> 200."""
+  """Path 2: POST, imageData falsy -> post_article(header, type, server now, content, desc, None) -> 200."""
   resp = client.post(SUBMIT_URL, json=body())
 
   assert (resp.status_code, resp.json) == (200, OK)
-  q.post_article_noimage.assert_called_once()
-  header, typ, date, content, desc = q.post_article_noimage.call_args.args
-  assert (header, typ, content, desc) == ARGS
+  q.post_article.assert_called_once()
+  header, typ, date, content, desc, photosrc = q.post_article.call_args.args
+  assert (header, typ, content, desc, photosrc) == (*ARGS, None)
   assert is_server_now(date)
   fs.open.assert_not_called()
-  q.post_article.assert_not_called()
 
 
 def test_v1_p2_post_without_image_does_not_need_image_name(client, q, fs):
@@ -170,7 +169,7 @@ def test_v1_p2_post_without_image_does_not_need_image_name(client, q, fs):
   resp = client.post(SUBMIT_URL, json=without("articleImageName"))
 
   assert (resp.status_code, resp.json) == (200, OK)
-  q.post_article_noimage.assert_called_once()
+  q.post_article.assert_called_once()
 
 
 def test_v1_p3_post_with_image_writes_file_and_inserts(client, q, fs):
@@ -186,7 +185,6 @@ def test_v1_p3_post_with_image_writes_file_and_inserts(client, q, fs):
   header, typ, date, content, desc, photosrc = q.post_article.call_args.args
   assert (header, typ, content, desc, photosrc) == (*ARGS, path)
   assert is_server_now(date)
-  q.post_article_noimage.assert_not_called()
 
 
 @pytest.mark.parametrize("taken, final", [(["a.png"], "a(1).png"),
@@ -308,7 +306,7 @@ def test_v1_p12_exception_returns_400(client, q, fs, method, data):
 
 
 @pytest.mark.parametrize("method, query, data", [
-    ("post", "post_article_noimage", body()),
+    ("post", "post_article", body()),
     ("put", "update_article", body()),
     ("put", "update_article_noimage", body(articleImageName="x.png")),
 ])
