@@ -137,11 +137,11 @@ database\queries.py:47:0: C0301: Line too long (114/100) (line-too-long)
 database\queries.py:53:0: C0301: Line too long (116/100) (line-too-long)
 database\queries.py:54:0: C0301: Line too long (114/100) (line-too-long)
 database\queries.py:68:0: C0301: Line too long (107/100) (line-too-long)
-database\queries.py:73:0: C0301: Line too long (107/100) (line-too-long)
-database\queries.py:75:0: C0301: Line too long (146/100) (line-too-long)
-database\queries.py:80:0: C0301: Line too long (192/100) (line-too-long)
-database\queries.py:87:0: C0301: Line too long (169/100) (line-too-long)
-database\queries.py:94:0: C0301: Line too long (105/100) (line-too-long)
+database\queries.py:73:0: C0301: Line too long (115/100) (line-too-long)
+database\queries.py:75:0: C0301: Line too long (154/100) (line-too-long)
+database\queries.py:80:0: C0301: Line too long (208/100) (line-too-long)
+database\queries.py:87:0: C0301: Line too long (185/100) (line-too-long)
+database\queries.py:94:0: C0301: Line too long (106/100) (line-too-long)
 database\queries.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 database\queries.py:23:11: W0718: Catching too general exception Exception (broad-exception-caught)
 database\queries.py:31:0: C0116: Missing function or method docstring (missing-function-docstring)
@@ -152,21 +152,13 @@ database\queries.py:45:0: C0116: Missing function or method docstring (missing-f
 database\queries.py:52:0: C0116: Missing function or method docstring (missing-function-docstring)
 database\queries.py:59:0: C0116: Missing function or method docstring (missing-function-docstring)
 database\queries.py:65:0: C0116: Missing function or method docstring (missing-function-docstring)
-database\queries.py:65:21: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:72:0: C0116: Missing function or method docstring (missing-function-docstring)
-database\queries.py:72:26: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:79:0: C0116: Missing function or method docstring (missing-function-docstring)
 database\queries.py:79:0: R0913: Too many arguments (6/5) (too-many-arguments)
 database\queries.py:79:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
-database\queries.py:79:27: W0622: Redefining built-in 'type' (redefined-builtin)
-database\queries.py:79:55: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
-database\queries.py:86:35: W0622: Redefining built-in 'type' (redefined-builtin)
-database\queries.py:86:63: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:93:0: C0116: Missing function or method docstring (missing-function-docstring)
-database\queries.py:93:19: C0103: Argument name "articleID" doesn't conform to snake_case naming style (invalid-name)
 database\queries.py:100:0: C0116: Missing function or method docstring (missing-function-docstring)
-database\queries.py:100:17: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:107:0: C0116: Missing function or method docstring (missing-function-docstring)
 database\queries.py:3:0: C0411: first party import "database.cache_instance.cache" should be placed before local imports ".get_db_connection", "models.Article" (wrong-import-order)
 ************* Module config
@@ -217,7 +209,7 @@ Statistics by type
 +---------+-------+-----------+-----------+------------+---------+
 |method   |0      |NC         |NC         |0           |0        |
 +---------+-------+-----------+-----------+------------+---------+
-|function |42     |42         |=          |21.43       |16.67    |
+|function |42     |34         |+8.00      |21.43       |16.67    |
 +---------+-------+-----------+-----------+------------+---------+
 
 
@@ -292,11 +284,11 @@ Messages by category
 +-----------+-------+---------+-----------+
 |type       |number |previous |difference |
 +===========+=======+=========+===========+
-|convention |122    |0        |+122.00    |
+|convention |121    |0        |+121.00    |
 +-----------+-------+---------+-----------+
-|refactor   |11     |11       |=          |
+|refactor   |11     |19       |-8.00      |
 +-----------+-------+---------+-----------+
-|warning    |61     |61       |=          |
+|warning    |54     |77       |-23.00     |
 +-----------+-------+---------+-----------+
 |error      |0      |0        |=          |
 +-----------+-------+---------+-----------+
@@ -309,19 +301,19 @@ Messages by category
 +------------------------+------+--------+---------+-----------+
 |module                  |error |warning |refactor |convention |
 +========================+======+========+=========+===========+
-|main                    |0.00  |37.70   |36.36    |62.30      |
+|main                    |0.00  |42.59   |36.36    |62.81      |
 +------------------------+------+--------+---------+-----------+
-|config                  |0.00  |32.79   |27.27    |4.92       |
+|config                  |0.00  |37.04   |27.27    |4.96       |
 +------------------------+------+--------+---------+-----------+
-|database.queries        |0.00  |13.11   |36.36    |21.31      |
+|database.models         |0.00  |12.96   |0.00     |1.65       |
 +------------------------+------+--------+---------+-----------+
-|database.models         |0.00  |11.48   |0.00     |1.64       |
+|database.google_auth    |0.00  |5.56    |0.00     |5.79       |
 +------------------------+------+--------+---------+-----------+
-|database.google_auth    |0.00  |4.92    |0.00     |5.74       |
+|database.queries        |0.00  |1.85    |36.36    |20.66      |
 +------------------------+------+--------+---------+-----------+
-|database.cache_instance |0.00  |0.00    |0.00     |2.46       |
+|database.cache_instance |0.00  |0.00    |0.00     |2.48       |
 +------------------------+------+--------+---------+-----------+
-|database                |0.00  |0.00    |0.00     |1.64       |
+|database                |0.00  |0.00    |0.00     |1.65       |
 +------------------------+------+--------+---------+-----------+
 
 
@@ -338,13 +330,11 @@ Messages
 +-------------------------------+------------+
 |line-too-long                  |18          |
 +-------------------------------+------------+
-|invalid-name                   |14          |
-+-------------------------------+------------+
 |wrong-import-order             |13          |
 +-------------------------------+------------+
-|superfluous-parens             |9           |
+|invalid-name                   |13          |
 +-------------------------------+------------+
-|redefined-builtin              |9           |
+|superfluous-parens             |9           |
 +-------------------------------+------------+
 |trailing-whitespace            |8           |
 +-------------------------------+------------+
@@ -374,6 +364,8 @@ Messages
 +-------------------------------+------------+
 |redefined-outer-name           |2           |
 +-------------------------------+------------+
+|redefined-builtin              |2           |
++-------------------------------+------------+
 |ungrouped-imports              |1           |
 +-------------------------------+------------+
 |multiple-imports               |1           |
@@ -389,5 +381,5 @@ Messages
 
 
 ------------------------------------------------------------------
-Your code has been rated at 4.97/10 (previous run: 8.13/10, -3.16)
+Your code has been rated at 5.18/10 (previous run: 7.76/10, -2.58)
 

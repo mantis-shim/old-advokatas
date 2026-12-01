@@ -42,15 +42,8 @@ database\models.py:12:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad
 database\queries.py:23:11: W0718: Catching too general exception Exception (broad-exception-caught)
 database\queries.py:38:0: R0913: Too many arguments (6/5) (too-many-arguments)
 database\queries.py:38:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
-database\queries.py:65:21: W0622: Redefining built-in 'id' (redefined-builtin)
-database\queries.py:72:26: W0622: Redefining built-in 'id' (redefined-builtin)
 database\queries.py:79:0: R0913: Too many arguments (6/5) (too-many-arguments)
 database\queries.py:79:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
-database\queries.py:79:27: W0622: Redefining built-in 'type' (redefined-builtin)
-database\queries.py:79:55: W0622: Redefining built-in 'id' (redefined-builtin)
-database\queries.py:86:35: W0622: Redefining built-in 'type' (redefined-builtin)
-database\queries.py:86:63: W0622: Redefining built-in 'id' (redefined-builtin)
-database\queries.py:100:17: W0622: Redefining built-in 'id' (redefined-builtin)
 ************* Module config
 config.py:8:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
 config.py:9:0: W0311: Bad indentation. Found 4 spaces, expected 2 (bad-indentation)
@@ -77,5 +70,5 @@ config.py:32:0: R0903: Too few public methods (0/2) (too-few-public-methods)
 config.py:1:0: W0611: Unused import json (unused-import)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.13/10 (previous run: 4.97/10, +3.16)
+Your code has been rated at 8.32/10 (previous run: 5.18/10, +3.13)
 
