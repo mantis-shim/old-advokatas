@@ -1,5 +1,3 @@
-from flask_caching import Cache
-from flask import current_app, flash, redirect, url_for
 from . import get_db_connection
 from .models import Article
 from database.cache_instance import cache
@@ -37,14 +35,10 @@ def check_lawyer_article_count():
   return count
 
 
-def post_article(header, type, date, content, description, photosrc):
-  _execute_write("INSERT INTO article (name, type, date, html, description, photosrc) VALUES (%s, %s, %s, %s, %s, %s)", (header, type, date, content, description, photosrc))
+def post_article(header, article_type, date, content, description, photosrc=None):
+  _execute_write("INSERT INTO article (name, type, date, html, description, photosrc) VALUES (%s, %s, %s, %s, %s, %s)", (header, article_type, date, content, description, photosrc))
   return "Inserted", 200
 
-
-def post_article_noimage(header, type, date, content, description):
-  _execute_write("INSERT INTO article (name, type, date, html, description) VALUES (%s, %s, %s, %s, %s)", (header, type, date, content, description))
-  return "Inserted", 200
 
 
 @cache.cached(timeout=600, key_prefix="latest_articles")

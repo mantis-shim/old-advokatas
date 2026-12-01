@@ -273,9 +273,7 @@ def _create_article(fields, image_bytes, image_path):
   submit_date = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
   if image_path is not None:
     _save_image(image_path, image_bytes)
-    queries.post_article(header, article_type, submit_date, content, description, image_path)
-  else:
-    queries.post_article_noimage(header, article_type, submit_date, content, description)
+  queries.post_article(header, article_type, submit_date, content, description, image_path)
   app.logger.debug("ARTICLE INSERTED")
 
 
